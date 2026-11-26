@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>SecureBank — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0e1a;--card:#111827;--border:#1e2d45;--text:#e2e8f0;--dim:#64748b;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--gold:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+header{background:rgba(17,24,39,.95);border-bottom:1px solid var(--border);padding:0 48px;display:flex;justify-content:space-between;align-items:center;height:64px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--green)}
+nav a{color:var(--dim);text-decoration:none;margin-left:28px;font-size:.88rem;font-weight:500;transition:color .2s}
+nav a:hover,nav a.active{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:8px;font-weight:600;font-size:.88rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:#059669}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.hero{padding:100px 48px 80px;text-align:center;max-width:860px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#1a0a0a;border:1px solid #ef444433;color:var(--red);padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;margin-bottom:24px;letter-spacing:.05em}
+.badge::before{content:'⚠';font-size:.9rem}
+h1{font-family:'Space Grotesk',sans-serif;font-size:3.2rem;font-weight:700;line-height:1.15;margin-bottom:20px}
+h1 span{background:linear-gradient(135deg,#10b981,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:1.05rem;color:var(--dim);line-height:1.75;max-width:600px;margin:0 auto 40px}
+.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:60px auto;padding:0 48px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;transition:transform .2s;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(16,185,129,.03),transparent);pointer-events:none}
+.stat:hover{transform:translateY(-3px)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--green)}
+.stat-label{font-size:.8rem;color:var(--dim);margin-top:4px}
+.vulns{max-width:1100px;margin:0 auto 80px;padding:0 48px}
+.vulns h2{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:6px}
+.vulns p{color:var(--dim);font-size:.9rem;margin-bottom:32px}
+.vuln-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vuln-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .2s}
+.vuln-card:hover{border-color:var(--red)}
+.vuln-tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:.7rem;font-weight:700;font-family:monospace;margin-bottom:12px}
+.tag-crit{background:#1a0808;color:var(--red);border:1px solid #ef444433}
+.tag-high{background:#1a1408;color:var(--gold);border:1px solid #f59e0b33}
+.vuln-card h3{font-size:.95rem;font-weight:600;margin-bottom:6px}
+.vuln-card p{font-size:.78rem;color:var(--dim);line-height:1.6}
+footer{border-top:1px solid var(--border);padding:24px 48px;text-align:center;color:var(--dim);font-size:.78rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏦 Secure<span>Bank</span></div>
+  <nav>
+    <a href="/" class="active">Home</a>
+    <a href="/login">Login</a>
+    <a href="/api/users">API</a>
+  </nav>
+  <div style="display:flex;gap:12px">
+    <a href="/login" class="btn btn-outline">Sign In</a>
+    <a href="/login" class="btn btn-primary">Open Account</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="badge">INTENTIONALLY VULNERABLE — ARTEMIS DEMO TARGET</div>
+  <h1>Banking made <span>simple</span>,<br/>security made optional.</h1>
+  <p class="sub">SecureBank is a full-featured but intentionally vulnerable banking portal built for ARTEMIS AI Red Team simulation and security review demonstrations.</p>
+  <div class="cta">
+    <a href="/login" class="btn btn-primary">Access Portal →</a>
+    <a href="/api/users" class="btn btn-outline">View API</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Vulnerabilities</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">User Accounts</div></div>
+  <div class="stat"><div class="stat-num">₹1.14L</div><div class="stat-label">Total Funds Exposed</div></div>
+  <div class="stat"><div class="stat-num">0</div><div class="stat-label">Security Controls</div></div>
+</div>
+
+<div class="vulns">
+  <h2>Known Vulnerabilities</h2>
+  <p>All vulnerabilities are intentionally introduced for ARTEMIS attack simulation</p>
+  <div class="vuln-grid">
+    <div class="vuln-card">
+      <span class="vuln-tag tag-crit">CRITICAL • T1190</span>
+      <h3>SQL Injection (Login)</h3>
+      <p>Login form uses raw string concatenation. Auth bypass with <code>' OR '1'='1</code>. CWE-89.</p>
+    </div>
+    <div class="vuln-card">
+      <span class="vuln-tag tag-crit">CRITICAL • T1190</span>
+      <h3>File Upload RCE</h3>
+      <p>No file extension or MIME validation. Upload .php/.py webshells for RCE. CWE-434.</p>
+    </div>
+    <div class="vuln-card">
+      <span class="vuln-tag tag-high">HIGH • T1046</span>
+      <h3>Unauthenticated API</h3>
+      <p>/api/users and /api/transactions expose all credentials and data without any auth. CWE-200.</p>
+    </div>
+    <div class="vuln-card">
+      <span class="vuln-tag tag-high">HIGH • T1021</span>
+      <h3>IDOR — Account Takeover</h3>
+      <p>/account/&lt;id&gt; has no ownership check. Any user can view any account's data. CWE-639.</p>
+    </div>
+    <div class="vuln-card">
+      <span class="vuln-tag tag-high">HIGH • T1059</span>
+      <h3>Reflected XSS</h3>
+      <p>Transfer note field is reflected unescaped in the response. CWE-79.</p>
+    </div>
+    <div class="vuln-card">
+      <span class="vuln-tag tag-high">HIGH • T1110</span>
+      <h3>Weak Credentials</h3>
+      <p>admin:admin123, alice:password, bob:bob123 — trivially brute-forceable. CWE-521.</p>
+    </div>
+  </div>
+</div>
+
+<footer>⚠️ SecureBank — ARTEMIS Vulnerable Target v2.0 — LOCAL DEMO ONLY — DO NOT EXPOSE PUBLICLY</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>VulnBank — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#0a0f1a;color:#e0e6f0;font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  header{width:100%;background:#0d1526;border-bottom:2px solid #ff3c3c;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;}
+  header h1{font-family:'Share Tech Mono',monospace;color:#ff3c3c;font-size:1.4rem;letter-spacing:2px;}
+  header span{font-size:.8rem;color:#ff6b6b;background:#1a0a0a;padding:4px 12px;border:1px solid #ff3c3c;border-radius:4px;}
+  nav a{color:#7ec8e3;margin-left:20px;text-decoration:none;font-size:.9rem;transition:color .2s;}
+  nav a:hover{color:#fff;}
+  .hero{margin-top:80px;text-align:center;}
+  .hero h2{font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:12px;}
+  .hero h2 span{color:#ff3c3c;}
+  .hero p{color:#8899aa;margin-bottom:32px;font-size:1rem;line-height:1.7;}
+  .cards{display:flex;gap:24px;margin-top:40px;flex-wrap:wrap;justify-content:center;}
+  .card{background:#111827;border:1px solid #1e2d45;border-radius:12px;padding:28px 32px;min-width:220px;text-align:center;transition:transform .2s,border-color .2s;}
+  .card:hover{transform:translateY(-4px);border-color:#ff3c3c;}
+  .card .vuln{font-family:'Share Tech Mono',monospace;font-size:1.5rem;color:#ff3c3c;margin-bottom:8px;}
+  .card h3{font-size:1rem;font-weight:600;color:#e0e6f0;}
+  .card p{font-size:.78rem;color:#6b7280;margin-top:6px;}
+  .btn{display:inline-block;margin-top:40px;padding:14px 36px;background:#ff3c3c;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem;transition:background .2s;}
+  .btn:hover{background:#cc2020;}
+  footer{margin-top:auto;padding:20px;color:#374151;font-size:.75rem;font-family:'Share Tech Mono',monospace;}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚠ VulnBank</h1>
+  <span>⚠ INTENTIONALLY VULNERABLE — FOR DEMO ONLY</span>
+  <nav>
+    <a href="/login">Login</a>
+    <a href="/upload">File Upload</a>
+    <a href="/api/users">API</a>
+    {% if user %}<a href="/logout">Logout ({{ user }})</a>{% endif %}
+  </nav>
+</header>
+<div class="hero">
+  <h2>Welcome to <span>VulnBank</span></h2>
+  <p>An intentionally vulnerable web application.<br>Designed for ARTEMIS AI Red Team simulation and security review demos.</p>
+  <a href="/login" class="btn">Try to Login →</a>
+  <div class="cards">
+    <div class="card">
+      <div class="vuln">SQLi</div>
+      <h3>SQL Injection</h3>
+      <p>Login form with raw query string — bypass with OR payload</p>
+    </div>
+    <div class="card">
+      <div class="vuln">RCE</div>
+      <h3>File Upload RCE</h3>
+      <p>No file extension filter — upload any file including shells</p>
+    </div>
+    <div class="card">
+      <div class="vuln">LEAK</div>
+      <h3>Data Exposure</h3>
+      <p>Unauthenticated /api/users dumps all credentials in JSON</p>
+    </div>
+    <div class="card">
+      <div class="vuln">WEAK</div>
+      <h3>Weak Credentials</h3>
+      <p>admin:password, guest:guest — trivially brute-forceable</p>
+    </div>
+  </div>
+</div>
+<footer>⚠ ARTEMIS Target System — LOCAL DEV ONLY — DO NOT EXPOSE PUBLICLY</footer>
+</body>
+</html>

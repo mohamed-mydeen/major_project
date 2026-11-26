@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>VulnBank — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#0a0f1a;color:#e0e6f0;font-family:'Inter',sans-serif;min-height:100vh;}
+  header{background:#0d1526;border-bottom:2px solid #ff3c3c;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;}
+  header h1{font-family:'Share Tech Mono',monospace;color:#ff3c3c;font-size:1.2rem;}
+  header a{color:#7ec8e3;text-decoration:none;font-size:.85rem;}
+  .container{max-width:900px;margin:48px auto;padding:0 24px;}
+  .pwned{background:#1a0a0a;border:2px solid #ff3c3c;border-radius:12px;padding:28px;margin-bottom:32px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,60,60,0);}50%{box-shadow:0 0 20px rgba(255,60,60,0.3);}}
+  .pwned h2{font-family:'Share Tech Mono',monospace;color:#ff3c3c;font-size:1.5rem;margin-bottom:10px;}
+  .pwned p{color:#ff6b6b;font-size:.9rem;line-height:1.7;}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;}
+  .card{background:#111827;border:1px solid #1e2d45;border-radius:10px;padding:20px;}
+  .card h3{color:#7ec8e3;font-size:.9rem;font-family:'Share Tech Mono',monospace;margin-bottom:10px;}
+  .card p{color:#9ca3af;font-size:.85rem;line-height:1.7;}
+  .card strong{color:#e0e6f0;}
+  .links{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap;}
+  .link-btn{padding:10px 24px;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:600;transition:background .2s;}
+  .link-btn.upload{background:#1e3a5f;border:1px solid #3b82f6;color:#7ec8e3;}
+  .link-btn.upload:hover{background:#2d4f7c;}
+  .link-btn.api{background:#1a1a0a;border:1px solid #f59e0b;color:#fbbf24;}
+  .link-btn.api:hover{background:#2a2a0a;}
+  .link-btn.logout{background:#1a0a0a;border:1px solid #ff3c3c;color:#ff6b6b;}
+  .link-btn.logout:hover{background:#2a0a0a;}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚠ VulnBank — Admin Panel</h1>
+  <a href="/logout">Logout</a>
+</header>
+<div class="container">
+  <div class="pwned">
+    <h2>🚨 AUTHENTICATION BYPASSED!</h2>
+    <p>
+      Logged in as: <strong>{{ user }}</strong> (Role: <strong>{{ role }}</strong>)<br/>
+      SQL Injection was successful — the login query was bypassed using the payload:<br/>
+      <code style="font-family:monospace;color:#ff3c3c;font-size:.9rem;">username = ' OR '1'='1 --</code><br/><br/>
+      This simulates ARTEMIS RL Agent exploiting <strong>MITRE ATT&CK T1190</strong> — Exploit Public-Facing Application.
+    </p>
+  </div>
+  <div class="info">
+    <div class="card">
+      <h3>CVE Reference</h3>
+      <p><strong>CWE-89</strong> — SQL Injection<br/>
+      Impact: Authentication bypass, data exfiltration, full DB dump.<br/>
+      MITRE: <strong>T1190</strong> — Exploit Public-Facing Application</p>
+    </div>
+    <div class="card">
+      <h3>Vulnerable Query</h3>
+      <p><code style="font-family:monospace;font-size:.78rem;color:#ff6b6b;">
+        SELECT * FROM users WHERE<br/>
+        username = '<strong>' OR '1'='1</strong>'<br/>
+        AND password = 'x'
+      </code></p>
+    </div>
+    <div class="card">
+      <h3>Remediation</h3>
+      <p>Use <strong>parameterized queries</strong> (prepared statements). Never concatenate user input into SQL strings. Use ORM (SQLAlchemy).</p>
+    </div>
+    <div class="card">
+      <h3>Session Info</h3>
+      <p>User: <strong>{{ user }}</strong><br/>
+      Role: <strong>{{ role }}</strong><br/>
+      Status: <strong style="color:#ff3c3c">COMPROMISED</strong></p>
+    </div>
+  </div>
+  <div class="links">
+    <a href="/upload" class="link-btn upload">📁 Try File Upload RCE →</a>
+    <a href="/api/users" class="link-btn api">🔑 Dump All Credentials (API) →</a>
+    <a href="/logout" class="link-btn logout">⏹ Logout</a>
+  </div>
+</div>
+</body>
+</html>

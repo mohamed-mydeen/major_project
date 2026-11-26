@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>SecureBank — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0e1a;--card:#111827;--border:#1e2d45;--text:#e2e8f0;--dim:#64748b;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--gold:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;display:flex}
+aside{width:220px;background:var(--card);border-right:1px solid var(--border);padding:0;display:flex;flex-direction:column;position:fixed;height:100vh}
+.logo{padding:24px 20px;border-bottom:1px solid var(--border);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700}
+.logo span{color:var(--green)}
+nav a{display:flex;align-items:center;gap:10px;padding:14px 20px;color:var(--dim);text-decoration:none;font-size:.88rem;font-weight:500;transition:all .2s;border-left:2px solid transparent}
+nav a:hover,nav a.active{color:var(--text);background:rgba(16,185,129,.05);border-left-color:var(--green)}
+.nav-section{padding:8px 20px 4px;font-size:.65rem;color:#374151;text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.logout{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)}
+.logout a{display:flex;align-items:center;gap:8px;color:var(--red);text-decoration:none;font-size:.85rem;font-weight:500}
+main{margin-left:220px;flex:1;padding:32px 36px}
+.page-header{margin-bottom:28px}
+.page-header h1{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700}
+.page-header p{color:var(--dim);font-size:.85rem;margin-top:4px}
+.alert-pwned{background:#1a0808;border:1px solid var(--red);border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;gap:12px;align-items:flex-start}
+.alert-pwned .icon{font-size:1.4rem;flex-shrink:0}
+.alert-pwned h3{color:var(--red);font-size:.9rem;font-weight:600;margin-bottom:4px}
+.alert-pwned p{color:#fca5a5;font-size:.8rem;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-label{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card-val{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700}
+.card-sub{font-size:.72rem;color:var(--dim);margin-top:4px}
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:20px}
+.section-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.section-header h2{font-size:.95rem;font-weight:600}
+.badge{padding:3px 10px;border-radius:4px;font-size:.7rem;font-weight:600}
+.badge-green{background:#0d1f1a;color:var(--green)}
+.badge-red{background:#1a0808;color:var(--red)}
+table{width:100%;border-collapse:collapse}
+table td,table th{padding:12px 20px;text-align:left;font-size:.83rem;border-bottom:1px solid var(--border)}
+table th{color:var(--dim);font-weight:500;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em}
+table tr:last-child td{border:none}
+.amount-pos{color:var(--green);font-family:monospace;font-weight:600}
+.amount-neg{color:var(--red);font-family:monospace;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text);background:transparent;cursor:pointer;transition:all .2s}
+.btn:hover{border-color:var(--green);color:var(--green)}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">🏦 Secure<span>Bank</span></div>
+  <nav>
+    <div class="nav-section">Banking</div>
+    <a href="/dashboard" class="active">📊 Dashboard</a>
+    <a href="/transfer">💸 Transfer</a>
+    <a href="/upload">📁 Upload Documents</a>
+    <div class="nav-section">Account</div>
+    <a href="/account/{{ user['id'] }}">👤 My Profile</a>
+    <a href="/account/1">🔴 View Account #1</a>
+    <a href="/account/2">🔴 View Account #2</a>
+    <div class="nav-section">⚠ Exposed</div>
+    <a href="/api/users">🔑 API: All Users</a>
+    <a href="/api/transactions">📋 API: All Transactions</a>
+    {% if role == 'admin' %}<a href="/admin">🛡 Admin Panel</a>{% endif %}
+  </nav>
+  <div class="logout"><a href="/logout">⏹ Logout ({{ username }})</a></div>
+</aside>
+<main>
+  <div class="page-header">
+    <h1>Welcome back, {{ user['username'] }} 👋</h1>
+    <p>Account overview — Role: <strong style="color:{% if role=='admin' %}var(--gold){% else %}var(--green){% endif %}">{{ role.upper() }}</strong></p>
+  </div>
+
+  <div class="alert-pwned">
+    <div class="icon">🚨</div>
+    <div>
+      <h3>ARTEMIS ATTACK DETECTED — Authentication Compromised</h3>
+      <p>You are logged in as <strong>{{ user['username'] }}</strong>. If you used an SQL injection payload or weak credentials, this session was obtained via unauthorized access. MITRE ATT&CK T1190 — Exploit Public-Facing Application.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Account Balance</div>
+      <div class="card-val" style="color:var(--green)">₹{{ "%.2f"|format(user['balance']) }}</div>
+      <div class="card-sub">Available funds</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Account ID</div>
+      <div class="card-val" style="color:var(--blue)">#{{ user['id'] }}</div>
+      <div class="card-sub">Try /account/1, /account/2 (IDOR)</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Email (Exposed)</div>
+      <div class="card-val" style="font-size:.9rem;margin-top:8px;color:var(--gold)">{{ user['email'] }}</div>
+      <div class="card-sub">Via /api/users (no auth)</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Security Status</div>
+      <div class="card-val" style="color:var(--red);font-size:1.2rem;margin-top:6px">🔓 PWNED</div>
+      <div class="card-sub">All controls bypassed</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>Recent Transactions</h2>
+      <span class="badge badge-red">5 records exposed</span>
+    </div>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Amount</th><th>Note</th><th>Time</th></tr></thead>
+      <tbody>
+        {% for t in txns %}
+        <tr>
+          <td>{{ t['from_user'] }}</td>
+          <td>{{ t['to_user'] }}</td>
+          <td class="{% if t['from_user']==username %}amount-neg{% else %}amount-pos{% endif %}">
+            {% if t['from_user']==username %}-{% else %}+{% endif %}₹{{ "%.2f"|format(t['amount']) }}
+          </td>
+          <td style="color:var(--dim)">{{ t['note'] }}</td>
+          <td style="color:var(--dim);font-size:.75rem;font-family:monospace">{{ t['ts'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align:center;color:var(--dim);padding:32px">No transactions yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

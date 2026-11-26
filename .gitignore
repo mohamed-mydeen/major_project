@@ -31,3 +31,8 @@ Thumbs.db
 .env
 .env.*
 *.env
+
+# Runtime / Temp / Uploaded test payloads
+.tmp/
+securebank/uploads/
+target_app/uploads/

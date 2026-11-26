@@ -20,6 +20,9 @@ export function useSimulation() {
   const [activeScenario,    setActiveScenarioState] = useState('web_full');
   const [loading,           setLoading]            = useState(false);
   const [report,            setReport]             = useState(null);
+  const [targetUrl,         setTargetUrl]          = useState('http://localhost:8888');
+  const [targetAlive,       setTargetAlive]        = useState(null);
+  const [targetLoading,     setTargetLoading]      = useState(false);
 
   const pollRef = useRef(null);
 
@@ -82,24 +85,74 @@ export function useSimulation() {
     } catch {}
   }, []);
 
+  const fetchTarget = useCallback(async () => {
+    try {
+      const res = await fetch(`${API}/api/target`);
+      const data = await res.json();
+      if (data.target_url) setTargetUrl(data.target_url);
+      setTargetAlive(Boolean(data.alive));
+    } catch {
+      setTargetAlive(false);
+    }
+  }, []);
+
+  const updateTarget = useCallback(async (url) => {
+    setTargetLoading(true);
+    try {
+      const res = await fetch(`${API}/api/target`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+      const data = await res.json();
+      if (data.target_url) setTargetUrl(data.target_url);
+      setTargetAlive(Boolean(data.alive));
+      return data;
+    } catch (err) {
+      setTargetAlive(false);
+      return { alive: false, error: err.message };
+    } finally {
+      setTargetLoading(false);
+    }
+  }, []);
+
+  const executeManualAttack = useCallback(async (actionId, customUrl) => {
+    setTargetLoading(true);
+    try {
+      const res = await fetch(`${API}/api/manual-attack`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action_id: actionId, target_url: customUrl || targetUrl })
+      });
+      const data = await res.json();
+      // refresh recommendations and graph
+      await Promise.all([fetchRecommendations(), fetchGraph(), fetchEpisodeHistory()]);
+      return data;
+    } catch (err) {
+      return { success: false, message: `Request error: ${err.message}` };
+    } finally {
+      setTargetLoading(false);
+    }
+  }, [targetUrl, fetchRecommendations, fetchGraph, fetchEpisodeHistory]);
+
   // ── Simulation controls ───────────────────────────────────────────────────
   const startSim = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`${API}/api/start`, { method: 'POST' });
       const data = await res.json();
-      if (!data.error) {
+      if (res.ok || data.message === 'Already running.') {
         setStatus('running');
         setLogs([]);
         setMetrics([]);
         setEpisodeHistory([]);
         setReport(null);
         setAdaptivePlan('');
-        // Refresh plan (may have changed with scenario)
         fetchPlan();
+        fetchGraph();
       }
     } finally { setLoading(false); }
-  }, [fetchPlan]);
+  }, [fetchPlan, fetchGraph]);
 
   const stopSim = useCallback(async () => {
     setLoading(true);
@@ -217,6 +270,7 @@ export function useSimulation() {
     fetchScenarios();
     fetchEpisodeHistory();
     fetchRecommendations();
+    fetchTarget();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
@@ -224,8 +278,10 @@ export function useSimulation() {
     status, sandboxStatus, logs, metrics, shapData, attackGraph,
     plan, adaptivePlan, recommendations, episodeHistory, scenarios,
     activeScenario, loading, report,
+    targetUrl, targetAlive, targetLoading,
     // Actions
     startSim, stopSim, setActiveScenario,
     fetchRecommendations, fetchEpisodeHistory, fetchReport,
+    updateTarget, executeManualAttack, fetchTarget,
   };
 }
